@@ -1,0 +1,164 @@
+{
+  "name": "bugbounty-workbench",
+  "displayName": "Bug Bounty Workbench",
+  "description": "A VS Code workflow companion for ethical bug bounty research: scope tracking, VRT severity checklist, report templates, and recon note organization. Does NOT scan, probe, or attack any target.",
+  "version": "0.1.0",
+  "publisher": "bugbounty-workbench",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Notebooks",
+    "Snippets"
+  ],
+  "keywords": [
+    "bug bounty",
+    "bugcrowd",
+    "security",
+    "vrt",
+    "workflow",
+    "report"
+  ],
+  "activationEvents": [],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "bugBountyWorkbench",
+          "title": "Bug Bounty Workbench",
+          "icon": "media/target.svg"
+        }
+      ]
+    },
+    "views": {
+      "bugBountyWorkbench": [
+        {
+          "id": "bbw.scope",
+          "name": "Scope",
+          "icon": "media/target.svg"
+        },
+        {
+          "id": "bbw.checklist",
+          "name": "VRT Checklist",
+          "icon": "media/target.svg"
+        },
+        {
+          "id": "bbw.findings",
+          "name": "Findings",
+          "icon": "media/target.svg"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "bbw.initEngagement",
+        "title": "Bug Bounty: Initialize Engagement",
+        "icon": "$(rocket)"
+      },
+      {
+        "command": "bbw.addScopeTarget",
+        "title": "Bug Bounty: Add Scope Target",
+        "icon": "$(add)"
+      },
+      {
+        "command": "bbw.checkScope",
+        "title": "Bug Bounty: Check If URL Is In Scope",
+        "icon": "$(search)"
+      },
+      {
+        "command": "bbw.refreshScope",
+        "title": "Bug Bounty: Refresh Scope",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "bbw.newFinding",
+        "title": "Bug Bounty: New Finding Report",
+        "icon": "$(new-file)"
+      },
+      {
+        "command": "bbw.refreshFindings",
+        "title": "Bug Bounty: Refresh Findings",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "bbw.openFinding",
+        "title": "Bug Bounty: Open Finding"
+      },
+      {
+        "command": "bbw.copyTrafficHeader",
+        "title": "Bug Bounty: Copy X-Bug-Bounty Header",
+        "icon": "$(clippy)"
+      },
+      {
+        "command": "bbw.toggleChecklistItem",
+        "title": "Bug Bounty: Toggle Checklist Item"
+      },
+      {
+        "command": "bbw.openReconNotes",
+        "title": "Bug Bounty: Open Recon Notes",
+        "icon": "$(notebook)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "bbw.addScopeTarget",
+          "when": "view == bbw.scope",
+          "group": "navigation"
+        },
+        {
+          "command": "bbw.refreshScope",
+          "when": "view == bbw.scope",
+          "group": "navigation"
+        },
+        {
+          "command": "bbw.newFinding",
+          "when": "view == bbw.findings",
+          "group": "navigation"
+        },
+        {
+          "command": "bbw.refreshFindings",
+          "when": "view == bbw.findings",
+          "group": "navigation"
+        }
+      ]
+    },
+    "snippets": [
+      {
+        "language": "markdown",
+        "path": "./snippets/markdown.json"
+      }
+    ],
+    "configuration": {
+      "title": "Bug Bounty Workbench",
+      "properties": {
+        "bugBountyWorkbench.researcherHandle": {
+          "type": "string",
+          "default": "",
+          "description": "Your Bugcrowd/researcher handle, used for the X-Bug-Bounty traffic identification header."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "esbuild src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --minify",
+    "esbuild": "esbuild src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --sourcemap",
+    "lint": "eslint src --ext ts",
+    "test-compile": "tsc -p ./ --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^7.0.0",
+    "@typescript-eslint/parser": "^7.0.0",
+    "esbuild": "^0.20.0",
+    "eslint": "^8.56.0",
+    "typescript": "^5.3.3"
+  }
+}
