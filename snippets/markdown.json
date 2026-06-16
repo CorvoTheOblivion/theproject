@@ -1,0 +1,42 @@
+{
+  "Bugcrowd Finding Report": {
+    "prefix": "bbreport",
+    "body": [
+      "# ${1:Vulnerability title}",
+      "",
+      "- **Target:** ${2:https://target.example.com}",
+      "- **Severity (self-assessed):** ${3|P1 - Critical,P2 - High,P3 - Medium,P4 - Low|}",
+      "- **VRT category:** ${4:Broken Access Control > IDOR}",
+      "",
+      "## Summary",
+      "${5:One or two sentence summary.}",
+      "",
+      "## Steps to reproduce",
+      "1. ${6:Step}",
+      "2. ",
+      "",
+      "## Proof of concept",
+      "```http",
+      "X-Bug-Bounty: ${7:your-handle}",
+      "```",
+      "",
+      "## Impact",
+      "${8:Concrete security impact.}",
+      "",
+      "## Remediation",
+      "${9:Suggested fix.}",
+      ""
+    ],
+    "description": "Insert a structured bug bounty finding report."
+  },
+  "Traffic Identification Header": {
+    "prefix": "bbheader",
+    "body": ["X-Bug-Bounty: ${1:your-handle}"],
+    "description": "Insert the traffic identification header required by many programs."
+  },
+  "Reproduction Steps Block": {
+    "prefix": "bbrepro",
+    "body": ["## Steps to reproduce", "1. ${1:Step}", "2. ${2:Step}", "3. ${3:Step}", ""],
+    "description": "Insert a reproduction steps section."
+  }
+}
